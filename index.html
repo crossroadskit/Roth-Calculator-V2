@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategic Roth Conversion Calculator | Crossroads Financial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <!-- HubSpot Forms embed script -->
+  <script src="https://js.hsforms.net/forms/embed/49649596.js" defer></script>
+  <style>
+    /* ── CROSSROADS FINANCIAL BRAND TOKENS ──────────────────────────── */
+    :root {
+      --sage:        #7A8B73;
+      --forest:      #2D5A3D;
+      --green:       #3A7D54;
+      --clay:        #C05A2B;
+      --clay-light:  #D4703A;
+      --gold:        #D4A847;
+      --near-black:  #1A1A1A;
+      --charcoal:    #2C3A2E;
+      --white:       #FFFFFF;
+      --offwhite:    #F4F6F2;
+      --lightbg:     #EEF4F0;
+      --border:      #D4DDD0;
+      --red-soft:    #B83232;
+      --green-soft:  #2D7A4F;
+      --shadow:      0 2px 16px rgba(30,50,35,0.09);
+      --shadow-lg:   0 4px 28px rgba(30,50,35,0.13);
+      --radius:      10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--offwhite);
+      color: var(--charcoal);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--forest);
+      color: var(--white);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: var(--clay);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(122,139,115,0.07);
+      pointer-events: none;
+    }
+    .header-inner {
+      padding: 32px 40px 28px 48px;
+      position: relative;
+      z-index: 1;
+    }
+    header .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.68);
+      max-width: 580px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(192,90,43,0.2);
+    }
+
+    .input-card, .yby-card, .explanation-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 26px;
+      margin-bottom: 28px;
+      border-top: 3px solid var(--sage);
+    }
+
+    .input-grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .input-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+    @media (max-width: 620px) {
+      .input-grid, .input-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .input-group { display: flex; flex-direction: column; gap: 5px; }
+    .input-group label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--charcoal);
+      text-transform: uppercase;
+    }
+    .input-group .hint { font-size: 11px; color: #8A9A8A; font-weight: 300; }
+    .input-group input, .input-group select {
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--charcoal);
+      background: var(--offwhite);
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+    }
+    .input-group input:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(122,139,115,0.12);
+    }
+
+    .divider-line {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    .bracket-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(122,139,115,0.1);
+      border: 1px solid rgba(122,139,115,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-calculate {
+      margin-top: 24px;
+      width: 100%;
+      background: var(--clay);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Source Sans 3', sans-serif;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-calculate:hover  { background: var(--clay-light); }
+    .btn-calculate:active { transform: scale(0.99); }
+
+    .btn-print {
+      width: 100%;
+      background: var(--white);
+      color: var(--forest);
+      border: 2px solid var(--sage);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-family: 'Source Sans 3', sans-serif;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-print:hover { background: var(--lightbg); }
+
+    #results { display: none; }
+    #results.visible { display: block; }
+
+    .tax-analysis-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    .ta-header {
+      padding: 13px 16px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--border);
+    }
+    .ta-header:nth-child(1) { background: var(--lightbg); color: var(--charcoal); }
+    .ta-header:nth-child(2) { background: var(--lightbg); color: var(--charcoal); text-align: center; border-left: 1px solid var(--border); }
+    .ta-header:nth-child(3) { background: #FEF0EE; color: var(--red-soft); text-align: center; border-left: 1px solid var(--border); }
+    .ta-header:nth-child(4) { background: #EEF6F1; color: var(--green-soft); text-align: center; border-left: 1px solid var(--border); }
+
+    .ta-row-label {
+      padding: 13px 16px;
+      font-weight: 400;
+      color: #4A5A4A;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .ta-cell {
+      padding: 13px 16px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .ta-cell.no-border-bottom { border-bottom: none; }
+    .ta-cell.col-base   { color: var(--charcoal); }
+    .ta-cell.col-trad   { color: var(--red-soft); }
+    .ta-cell.col-strat  { color: var(--green-soft); }
+    .ta-cell.col-strat-strong { color: var(--green-soft); font-weight: 700; font-size: 15px; }
+    .ta-section-head {
+      grid-column: 1 / -1;
+      padding: 9px 16px;
+      background: var(--forest);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .ta-highlight { background: rgba(212,168,71,0.07); }
+
+    .tip {
+      display: inline-block;
+      width: 15px; height: 15px;
+      background: var(--border);
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--charcoal);
+      text-align: center;
+      line-height: 15px;
+      cursor: help;
+      flex-shrink: 0;
+    }
+
+    .yby-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+    .yby-card .subtitle {
+      font-size: 13px;
+      color: #7A8A7A;
+      margin-bottom: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 480px;
+    }
+    thead th {
+      background: var(--lightbg);
+      padding: 9px 12px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      border-bottom: 2px solid var(--border);
+    }
+    thead th:first-child { text-align: left; }
+    tbody td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      color: var(--charcoal);
+    }
+    tbody td:first-child { text-align: left; font-weight: 700; color: var(--forest); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--offwhite); }
+    .trad-col    { color: var(--red-soft); }
+    .strat-col   { color: var(--green-soft); font-weight: 600; }
+    .neutral-col { color: var(--charcoal); }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 680px) { .scenario-grid { grid-template-columns: 1fr; } }
+
+    .scenario-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .scenario-header {
+      padding: 14px 18px 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .sc-trad1 .scenario-header { background: #FDF5F5; color: #7A1A1A; border-bottom: 3px solid #F0BBBB; }
+    .sc-strat .scenario-header { background: var(--lightbg); color: var(--forest); border-bottom: 3px solid var(--sage); }
+
+    .scenario-body { padding: 18px; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      gap: 8px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { color: #6A7A6A; font-weight: 300; }
+    .stat-value { font-weight: 700; white-space: nowrap; }
+    .bad     { color: var(--red-soft); }
+    .good    { color: var(--green-soft); }
+    .neutral { color: var(--charcoal); }
+
+    .total-cost-box {
+      margin-top: 14px;
+      border-radius: 6px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .sc-trad1 .total-cost-box { background: #FDF0F0; border: 1.5px solid #F0BBBB; }
+    .sc-strat .total-cost-box { background: var(--lightbg); border: 1.5px solid var(--sage); }
+    .total-cost-box .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #8A9A8A;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .total-cost-box .tcb-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .sc-trad1 .total-cost-box .tcb-amount { color: var(--red-soft); }
+    .sc-strat .total-cost-box .tcb-amount { color: var(--green-soft); }
+
+    .savings-card {
+      background: var(--forest);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .savings-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: var(--clay);
+    }
+    .savings-card::after {
+      content: '';
+      position: absolute;
+      right: -60px; bottom: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(122,139,115,0.08);
+      pointer-events: none;
+    }
+    .savings-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 4vw, 24px);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .savings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 480px) { .savings-grid { grid-template-columns: 1fr; } }
+    .savings-stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 16px 14px;
+    }
+    .savings-stat .s-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+    .savings-stat .s-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .explanation-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: var(--forest);
+    }
+    .explanation-card p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #4A5A4A;
+      margin-bottom: 12px;
+      font-weight: 300;
+    }
+    .explanation-card p:last-child { margin-bottom: 0; }
+    .callout {
+      background: var(--lightbg);
+      border-left: 4px solid var(--sage);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--charcoal);
+      margin-top: 16px;
+      font-weight: 400;
+    }
+
+    .bracket-breakdown {
+      background: var(--lightbg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .bracket-breakdown-title {
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 10px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .bracket-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .bracket-row:last-child { border-bottom: none; }
+    .br-rate    { font-weight: 700; color: var(--charcoal); min-width: 40px; }
+    .br-range   { color: #7A8A7A; flex: 1; padding: 0 10px; font-weight: 300; }
+    .br-dollars { font-weight: 600; color: var(--clay); min-width: 100px; text-align: right; }
+    .br-tax     { font-weight: 700; color: var(--red-soft); min-width: 80px; text-align: right; }
+
+    footer {
+      text-align: center;
+      padding: 20px 20px;
+      font-size: 12px;
+      color: #8A9A8A;
+      border-top: 1px solid var(--border);
+      font-weight: 300;
+    }
+
+    /* HubSpot form overrides */
+    #hubspotFormMount .hs-form-frame,
+    #hubspotFormMount iframe {
+      width: 100% !important;
+      border: none !important;
+      min-height: 380px;
+    }
+    #hubspotFormMount .hs-form fieldset { max-width: 100% !important; }
+    #hubspotFormMount .hs-form .hs-input {
+      border: 1.5px solid var(--border) !important;
+      border-radius: 6px !important;
+      padding: 10px 13px !important;
+      font-family: 'Source Sans 3', sans-serif !important;
+      font-size: 15px !important;
+      width: 100% !important;
+      background: var(--offwhite) !important;
+      color: var(--charcoal) !important;
+    }
+    #hubspotFormMount .hs-form .hs-input:focus {
+      outline: none !important;
+      border-color: var(--sage) !important;
+    }
+    #hubspotFormMount .hs-form label {
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.5px !important;
+      color: var(--charcoal) !important;
+      font-family: 'Source Sans 3', sans-serif !important;
+    }
+    #hubspotFormMount .hs-form .hs-button {
+      background: var(--clay) !important;
+      color: var(--white) !important;
+      border: none !important;
+      border-radius: 6px !important;
+      padding: 14px 24px !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      letter-spacing: 1px !important;
+      text-transform: uppercase !important;
+      font-family: 'Source Sans 3', sans-serif !important;
+      cursor: pointer !important;
+      width: 100% !important;
+    }
+    #hubspotFormMount .hs-form .hs-button:hover { background: var(--clay-light) !important; }
+    #hubspotFormMount .hs-error-msgs { color: var(--red-soft) !important; font-size: 12px !important; }
+    #hubspotFormMount .submitted-message {
+      font-family: 'Source Sans 3', sans-serif !important;
+      font-size: 15px !important;
+      color: var(--forest) !important;
+      font-weight: 600 !important;
+      padding: 16px 0 !important;
+      text-align: center !important;
+    }
+
+    @media print {
+      header, .savings-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .btn-calculate, .btn-print, .modal-overlay { display: none; }
+      #results { display: block !important; }
+      body { background: white; }
+    }
+
+    /* Lead gate modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,40,26,0.72);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(20,40,26,0.35);
+      animation: modalIn 0.22s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: var(--forest);
+      padding: 24px 28px 20px;
+      position: relative;
+    }
+    .modal-header::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--clay);
+    }
+    .modal-header .modal-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .modal-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+    }
+    .modal-header p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 8px;
+      font-weight: 300;
+      line-height: 1.55;
+    }
+    .modal-body { padding: 24px 28px 28px; }
+    .modal-error {
+      font-size: 12px;
+      color: var(--red-soft);
+      margin-bottom: 10px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Crossroads Financial &bull; Retirement Planning</div>
+    <h1>Strategic Roth Conversion Calculator</h1>
+    <p>Enter your information below to compare the traditional approach against the Strategic Roth Conversion using real 2026 federal tax brackets.</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="input-card">
+    <div class="section-label">Client Information</div>
+    <div class="input-grid-3">
+      <div class="input-group">
+        <label for="clientName">Your Name</label>
+        <span class="hint">For report identification</span>
+        <input type="text" id="clientName" placeholder="e.g. John Smith" />
+      </div>
+      <div class="input-group">
+        <label for="filingStatus">Filing Status</label>
+        <span class="hint">2026 federal tax brackets</span>
+        <select id="filingStatus" onchange="updateBracketHint()">
+          <option value="single">Single</option>
+          <option value="mfj" selected>Married Filing Jointly</option>
+          <option value="mfs">Married Filing Separately</option>
+          <option value="hoh">Head of Household</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="agi">Adjusted Gross Income (AGI)</label>
+        <span class="hint">From most recent tax return</span>
+        <input type="number" id="agi" value="120000" min="0" step="1000" onchange="updateBracketHint()" oninput="updateBracketHint()" />
+        <span class="bracket-badge" id="currentBracketBadge">Current bracket: calculating...</span>
+      </div>
+    </div>
+
+    <hr class="divider-line" />
+
+    <div class="section-label">Conversion Parameters</div>
+    <div class="input-grid">
+      <div class="input-group">
+        <label for="startBalance">Total IRA / 401(k) Balance to Convert</label>
+        <span class="hint">The full account balance you want to move to Roth</span>
+        <input type="number" id="startBalance" value="500000" min="1000" step="1000" />
+      </div>
+      <div class="input-group">
+        <label for="growthRate">Annual Growth Rate (%)</label>
+        <span class="hint">Expected return on your account, compounded annually</span>
+        <input type="number" id="growthRate" value="7" min="0" max="30" step="0.1" />
+      </div>
+    </div>
+
+    <!-- Disclosure accordion -->
+    <div style="margin-top:24px;">
+      <button
+        id="disclosureToggle"
+        onclick="toggleDisclosure()"
+        style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+               background:var(--offwhite); border:1px solid var(--border); border-left:4px solid var(--clay);
+               border-radius:8px; padding:13px 18px; cursor:pointer; text-align:left;
+               font-family:'Source Sans 3',sans-serif; transition:background 0.2s;"
+        onmouseover="this.style.background='var(--lightbg)'"
+        onmouseout="this.style.background='var(--offwhite)'">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:15px;">⚠️</span>
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--clay);">Important Disclosures — Tap to Read Before Proceeding</span>
+        </div>
+        <span id="disclosureChevron" style="font-size:14px; color:var(--clay); transition:transform 0.2s; flex-shrink:0;">▼</span>
+      </button>
+      <div id="disclosureBody" style="display:none; border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; padding:16px 20px; background:var(--white);">
+        <p style="font-size:12px; color:#4A5A4A; line-height:1.75; font-weight:300; margin-bottom:8px;">
+          <strong style="font-weight:700; color:var(--charcoal);">Educational purposes only.</strong> This calculator provides hypothetical estimates based on your inputs and assumed 2026 federal income tax brackets. It is not tax advice, legal advice, or a guarantee of future results. Results do not account for state income taxes, the standard deduction, itemized deductions, Social Security income thresholds, Medicare surcharges (IRMAA), net investment income tax, required minimum distributions (RMDs), or other factors that may materially affect your actual tax liability.
+        </p>
+        <p style="font-size:12px; color:#4A5A4A; line-height:1.75; font-weight:300; margin-bottom:8px;">
+          <strong style="font-weight:700; color:var(--charcoal);">Consult a qualified CPA or tax professional</strong> before making any Roth conversion decisions. Tax laws are subject to change. Past performance and assumed rates of return do not guarantee future results. Individual outcomes will vary.
+        </p>
+        <p style="font-size:12px; color:#4A5A4A; line-height:1.75; font-weight:300; margin-bottom:8px;">
+          <strong style="font-weight:700; color:var(--charcoal);">Insurance products</strong> referenced in connection with this strategy are subject to the terms, conditions, and limitations of the issuing carrier. Guarantees are backed solely by the claims-paying ability of the issuing insurance company. Not FDIC insured, not bank guaranteed, may lose value. Not available in all states.
+        </p>
+        <p style="font-size:12px; color:#4A5A4A; line-height:1.75; font-weight:300; margin:0;">
+          Kit Kitchens and Crossroads Financial are licensed insurance professionals. <strong style="font-weight:700; color:var(--charcoal);">Crossroads Financial is not a registered investment advisor</strong> and does not provide securities, tax, or legal advice. By submitting your information, you acknowledge these disclosures and understand this calculator is for educational purposes only.
+        </p>
+      </div>
+    </div>
+
+    <button class="btn-calculate" onclick="handleCalculateClick()">Calculate My Results</button>
+  </div>
+
+  <!-- Lead gate modal with HubSpot form -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-eyebrow">Crossroads Financial</div>
+        <h2>Your personalized analysis is ready.</h2>
+        <p>See what your Roth conversion is actually going to cost you in taxes, and how much you could keep by doing it differently. Fill out the form below to unlock your personalized results.</p>
+      </div>
+      <div class="modal-body" id="modalFormWrapper">
+        <p style="font-size:13px; color:#6A7A6A; font-weight:300; margin-bottom:16px; line-height:1.55;">
+          Enter your contact info below and your results will appear instantly. We'll never sell your information or spam you.
+        </p>
+        <div id="hubspotFormMount"></div>
+        <div class="modal-error" id="modalError"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="results">
+
+    <div class="section-label">Federal Tax Analysis — 2026 Brackets</div>
+    <div class="input-card" style="padding-bottom:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--forest);" id="reportTitle">Tax Analysis</div>
+          <div style="font-size:13px; color:var(--sage); margin-top:3px; font-weight:300;" id="reportMeta"></div>
+        </div>
+        <div style="text-align:right; font-size:13px; color:var(--sage); font-weight:300;" id="reportDate"></div>
+      </div>
+
+      <div class="tax-analysis-grid">
+        <div class="ta-header">Metric</div>
+        <div class="ta-header">No Conversion<br><span style="font-weight:400;font-size:10px;">AGI only</span></div>
+        <div class="ta-header" style="background:#FEF0EE;">Traditional Roth<br><span style="font-weight:400;font-size:10px;">per-year conversion</span></div>
+        <div class="ta-header" style="background:#EEF8F2;">Strategic Roth<br><span style="font-weight:400;font-size:10px;">principal only</span></div>
+
+        <div class="ta-section-head">Conversion Summary</div>
+        <div class="ta-row-label">Annual Conversion Amount</div>
+        <div class="ta-cell col-base">$0</div>
+        <div class="ta-cell col-trad" id="ta-trad-conversion"></div>
+        <div class="ta-cell col-strat" id="ta-strat-conversion"></div>
+
+        <div class="ta-row-label">Estimated Net Taxable Income <span class="tip" title="AGI plus the conversion amount added on top">?</span></div>
+        <div class="ta-cell col-base" id="ta-base-taxable"></div>
+        <div class="ta-cell col-trad" id="ta-trad-taxable"></div>
+        <div class="ta-cell col-strat" id="ta-strat-taxable"></div>
+
+        <div class="ta-section-head">Federal Income Tax Summary</div>
+        <div class="ta-row-label">Highest Federal Bracket Reached <span class="tip" title="The top marginal bracket your income enters — not what you pay on everything">?</span></div>
+        <div class="ta-cell col-base" id="ta-base-topbracket"></div>
+        <div class="ta-cell col-trad" id="ta-trad-topbracket"></div>
+        <div class="ta-cell col-strat" id="ta-strat-topbracket"></div>
+
+        <div class="ta-row-label">Federal Effective Tax Rate <span class="tip" title="Total federal tax owed divided by total taxable income — your actual overall rate, not your top bracket">?</span></div>
+        <div class="ta-cell col-base" id="ta-base-eff"></div>
+        <div class="ta-cell col-trad" id="ta-trad-eff"></div>
+        <div class="ta-cell col-strat" id="ta-strat-eff"></div>
+
+        <div class="ta-row-label">Estimated Federal Tax Owed</div>
+        <div class="ta-cell col-base" id="ta-base-totaltax"></div>
+        <div class="ta-cell col-trad" id="ta-trad-totaltax"></div>
+        <div class="ta-cell col-strat" id="ta-strat-totaltax"></div>
+
+        <div class="ta-row-label ta-highlight" style="font-weight:600; color:var(--charcoal);">Tax Owed on Conversion Portion Only <span class="tip" title="Additional federal tax from conversion dollars stacked on top of AGI">?</span></div>
+        <div class="ta-cell col-base ta-highlight">$0</div>
+        <div class="ta-cell col-trad ta-highlight no-border-bottom" id="ta-trad-convtax" style="font-weight:700;font-size:15px;"></div>
+        <div class="ta-cell col-strat-strong ta-highlight no-border-bottom" id="ta-strat-convtax"></div>
+      </div>
+
+      <div style="margin-top:16px; padding:16px 18px; background:var(--lightbg); border-radius:8px; border-left:4px solid var(--sage);">
+        <div style="font-size:10px; font-weight:700; color:var(--forest); margin-bottom:6px; text-transform:uppercase; letter-spacing:2px;">Why Effective Rate Matters</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.65; font-weight:300;" id="effectiveRateExplainer">
+          Crossing into a higher bracket does not mean all your income is taxed at that higher rate. Only the dollars inside that bracket get taxed at the higher rate. Your effective rate shows the true cost, and it is almost always lower than the marginal rate people fear.
+        </div>
+      </div>
+
+      <div class="bracket-breakdown" id="bracketBreakdownTrad" style="display:none;">
+        <div class="bracket-breakdown-title">Traditional Conversion — How Your Dollars Move Through Brackets</div>
+        <div id="bracketRowsTrad"></div>
+      </div>
+
+      <div style="margin-top:16px; background:var(--forest); border-radius:8px; padding:20px; display:grid; grid-template-columns:1fr 1px 1fr 1px 1fr; gap:0; align-items:center;">
+        <div style="text-align:center; padding:0 12px;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--sage); margin-bottom:6px;">5-Year Traditional Tax Cost</div>
+          <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:#F5B8B8;" id="fiveyr-trad-tax"></div>
+        </div>
+        <div style="width:1px; height:54px; background:rgba(255,255,255,0.15); margin:0 auto;"></div>
+        <div style="text-align:center; padding:0 12px;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--sage); margin-bottom:6px;">5-Year Strategic Tax Cost</div>
+          <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:#A8D8B8;" id="fiveyr-strat-tax"></div>
+        </div>
+        <div style="width:1px; height:54px; background:rgba(255,255,255,0.15); margin:0 auto;"></div>
+        <div style="text-align:center; padding:0 12px;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--sage); margin-bottom:6px;">Tax Savings with Strategic</div>
+          <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:var(--gold);" id="fiveyr-savings"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">How the Traditional Strategy Unfolds Year by Year</div>
+    <div class="yby-card">
+      <h3>Traditional Roth Conversion</h3>
+      <div class="subtitle">IRA balance grows each year on the full remaining balance, compounding the amount you will eventually owe taxes on.</div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Year</th><th>IRA Start</th><th>IRA Growth</th><th>Amount Converted</th><th>Tax on Conversion</th><th>IRA End</th><th>Roth Balance</th></tr></thead>
+          <tbody id="trad-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-label">How the Strategic Roth Conversion Unfolds Year by Year</div>
+    <div class="yby-card">
+      <h3>Strategic Roth Conversion</h3>
+      <div class="subtitle">Full balance inside the annuity the entire time. Growth accumulates but does not credit until the end of Year 5 — entirely tax-free.</div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Year</th><th>Tax-Deferred Sub-Acct</th><th>Roth Sub-Acct</th><th>Conversion</th><th>Tax on Conversion</th><th>Accumulated Growth</th></tr></thead>
+          <tbody id="strat-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-label">Final Summary by Scenario</div>
+    <div class="scenario-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="scenario-card sc-trad1">
+        <div class="scenario-header">Traditional Roth Conversion<br><small style="font-weight:400;font-size:12px">No Advisory Fees</small></div>
+        <div class="scenario-body">
+          <div class="stat-row"><span class="stat-label">Total Taxable Conversions</span><span class="stat-value bad" id="s1-converted"></span></div>
+          <div class="stat-row"><span class="stat-label">Extra IRA Growth Taxed</span><span class="stat-value bad" id="s1-extra"></span></div>
+          <div class="stat-row"><span class="stat-label">Total Taxes Paid</span><span class="stat-value bad" id="s1-taxes"></span></div>
+          <div class="stat-row"><span class="stat-label">Final Roth Value</span><span class="stat-value neutral" id="s1-final-roth"></span></div>
+          <div class="total-cost-box"><div class="label">Out-of-Pocket Tax Cost</div><div class="tcb-amount" id="s1-total"></div></div>
+        </div>
+      </div>
+      <div class="scenario-card sc-strat">
+        <div class="scenario-header">Strategic Roth Conversion<br><small style="font-weight:400;font-size:12px">Crossroads Financial Strategy</small></div>
+        <div class="scenario-body">
+          <div class="stat-row"><span class="stat-label">Total Taxable Conversions</span><span class="stat-value good" id="s3-converted"></span></div>
+          <div class="stat-row"><span class="stat-label">Tax-Free Growth Credited</span><span class="stat-value good" id="s3-taxfree"></span></div>
+          <div class="stat-row"><span class="stat-label">Total Taxes Paid</span><span class="stat-value good" id="s3-taxes"></span></div>
+          <div class="stat-row"><span class="stat-label">Final Roth Value</span><span class="stat-value good" id="s3-final-roth"></span></div>
+          <div class="total-cost-box"><div class="label">Out-of-Pocket Tax Cost</div><div class="tcb-amount" id="s3-total"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="savings-card">
+      <h2>The Strategic Roth Conversion Advantage</h2>
+      <div class="savings-grid">
+        <div class="savings-stat"><div class="s-label">Tax Savings vs. Traditional</div><div class="s-value" id="save-taxes"></div></div>
+        <div class="savings-stat"><div class="s-label">Tax-Free Growth Captured</div><div class="s-value" id="save-growth"></div></div>
+        <div class="savings-stat"><div class="s-label">Effective Rate on Conversion</div><div class="s-value" id="save-effrate"></div></div>
+      </div>
+    </div>
+
+    <div class="explanation-card">
+      <h3>Why This Strategy Works</h3>
+      <p>With a traditional Roth conversion, your IRA keeps growing while you are converting. That growth is tax-deferred, which means it eventually has to be converted too, and taxed. You start planning to convert $500,000 and end up converting more because the account kept working against you the whole time.</p>
+      <p>The Strategic Roth Conversion solves this by moving your full IRA balance into a single annuity policy on Day 1. Each year, a portion is re-characterized from the tax-deferred sub-account to the Roth sub-account inside that same policy. You pay ordinary income tax on each conversion, just like always.</p>
+      <p>Here is what makes it different. The annuity uses 5-year point-to-point crediting, meaning growth accumulates on the full balance the entire time but does not credit until the end of Year 5. By that point, everything has already been converted to the Roth sub-account. The growth has nowhere to land except tax-free.</p>
+      <div class="callout" id="calloutText">The result: you pay taxes on exactly what you planned. All the growth is tax-free. Your principal is protected from market loss during the entire conversion window. That is the Strategic Roth Conversion.</div>
+    </div>
+
+    <div style="background:var(--offwhite); border:1px solid var(--border); border-left:4px solid var(--clay); border-radius:8px; padding:20px 24px; margin-bottom:28px;">
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--clay); margin-bottom:10px;">Important Disclosures</div>
+      <p style="font-size:12px; color:var(--charcoal); line-height:1.75; font-weight:300; margin-bottom:8px;"><strong style="font-weight:700;">Educational purposes only.</strong> This calculator provides hypothetical estimates based on your inputs and assumed 2026 federal income tax brackets. It does not constitute tax advice, legal advice, or a guarantee of future results. Results do not account for state income taxes, the standard deduction, itemized deductions, Social Security income thresholds, Medicare surcharges (IRMAA), net investment income tax, required minimum distributions (RMDs), or other factors that may materially affect your actual tax liability. Consult a qualified CPA or tax professional before making any Roth conversion decisions. Tax laws are subject to change.</p>
+      <p style="font-size:12px; color:var(--charcoal); line-height:1.75; font-weight:300; margin-bottom:8px;"><strong style="font-weight:700;">Insurance products.</strong> All insurance and annuity products referenced in connection with this strategy are subject to the terms, conditions, and limitations of the issuing carrier. Guarantees are backed solely by the claims-paying ability of the issuing insurance company. Products are not FDIC insured, not bank guaranteed, and may lose value. Not all products are available in all states.</p>
+      <p style="font-size:12px; color:var(--charcoal); line-height:1.75; font-weight:300; margin:0;"><strong style="font-weight:700;">Licensing.</strong> Kit Kitchens and Crossroads Financial are licensed insurance professionals in the state(s) in which they are authorized to conduct business. Crossroads Financial is not a registered investment advisor and does not provide securities, investment, tax, or legal advice. All numerical examples are hypothetical and for illustrative purposes only. Past performance and assumed rates of return do not guarantee future results. Individual outcomes will vary.</p>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">Print or Save as PDF</button>
+  </div>
+
+</main>
+
+<footer>
+  Crossroads Financial &bull; Kit Kitchens &bull; crossroadsfin.com &bull; 478-330-3331 &bull; Perry, Georgia
+</footer>
+
+<script>
+const BRACKETS_2026 = {
+  single: [{rate:0.10,min:0,max:11925},{rate:0.12,min:11925,max:48475},{rate:0.22,min:48475,max:103350},{rate:0.24,min:103350,max:197300},{rate:0.32,min:197300,max:250525},{rate:0.35,min:250525,max:626350},{rate:0.37,min:626350,max:Infinity}],
+  mfj:   [{rate:0.10,min:0,max:23850},{rate:0.12,min:23850,max:96950},{rate:0.22,min:96950,max:206700},{rate:0.24,min:206700,max:394600},{rate:0.32,min:394600,max:501050},{rate:0.35,min:501050,max:751600},{rate:0.37,min:751600,max:Infinity}],
+  mfs:   [{rate:0.10,min:0,max:11925},{rate:0.12,min:11925,max:48475},{rate:0.22,min:48475,max:103350},{rate:0.24,min:103350,max:197300},{rate:0.32,min:197300,max:250525},{rate:0.35,min:250525,max:375800},{rate:0.37,min:375800,max:Infinity}],
+  hoh:   [{rate:0.10,min:0,max:17000},{rate:0.12,min:17000,max:64850},{rate:0.22,min:64850,max:103350},{rate:0.24,min:103350,max:197300},{rate:0.32,min:197300,max:250500},{rate:0.35,min:250500,max:626350},{rate:0.37,min:626350,max:Infinity}]
+};
+
+function calcFederalTax(income, status) {
+  let tax = 0;
+  for (const b of BRACKETS_2026[status]) {
+    if (income <= b.min) break;
+    tax += (Math.min(income, b.max) - b.min) * b.rate;
+  }
+  return tax;
+}
+function getTopBracket(income, status) {
+  let top = BRACKETS_2026[status][0].rate;
+  for (const b of BRACKETS_2026[status]) { if (income > b.min) top = b.rate; else break; }
+  return top;
+}
+function getEffectiveRate(income, status) { return income <= 0 ? 0 : calcFederalTax(income, status) / income; }
+function buildBracketBreakdown(base, conv, status) {
+  const rows = []; let rem = conv;
+  for (const b of BRACKETS_2026[status]) {
+    if (rem <= 0) break;
+    const floor = Math.max(b.min, base);
+    const ceil  = b.max === Infinity ? base + conv + 1e9 : b.max;
+    if (floor >= ceil) continue;
+    const dollars = Math.min(rem, ceil - floor);
+    if (dollars <= 0) continue;
+    rows.push({ rate: b.rate, min: b.min, max: b.max, dollars, tax: dollars * b.rate });
+    rem -= dollars;
+  }
+  return rows;
+}
+function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+function pct(r) { return (r * 100).toFixed(1) + '%'; }
+function fmtBracket(r) { return Math.round(r * 100) + '%'; }
+
+function toggleDisclosure() {
+  const body = document.getElementById('disclosureBody');
+  const chev = document.getElementById('disclosureChevron');
+  const open = body.style.display !== 'none';
+  body.style.display = open ? 'none' : 'block';
+  chev.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+function updateBracketHint() {
+  const agi = parseFloat(document.getElementById('agi').value) || 0;
+  const s   = document.getElementById('filingStatus').value;
+  document.getElementById('currentBracketBadge').textContent =
+    `Current bracket: ${fmtBracket(getTopBracket(agi,s))} marginal / ${pct(getEffectiveRate(agi,s))} effective`;
+}
+
+let _calcPending = false;
+function handleCalculateClick() {
+  if (_calcPending) { calculate(); return; }
+  document.getElementById('leadModal').classList.add('open');
+}
+function closeModal() { document.getElementById('leadModal').classList.remove('open'); }
+
+function initHubSpotForm() {
+  if (typeof hbspt === 'undefined') { setTimeout(initHubSpotForm, 300); return; }
+  hbspt.forms.create({
+    region: 'na1',
+    portalId: '49649596',
+    formId: '532a9225-8a73-4311-9b4b-52f7308a05db',
+    target: '#hubspotFormMount',
+    onFormSubmitted: function() {
+      _calcPending = true;
+      setTimeout(() => { closeModal(); calculate(); }, 2200);
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateBracketHint();
+  initHubSpotForm();
+  document.getElementById('leadModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+});
+
+function calculate() {
+  const start  = parseFloat(document.getElementById('startBalance').value) || 500000;
+  const g      = parseFloat(document.getElementById('growthRate').value) / 100 || 0.07;
+  const agi    = parseFloat(document.getElementById('agi').value) || 0;
+  const status = document.getElementById('filingStatus').value;
+  const name   = document.getElementById('clientName').value.trim() || 'Client';
+  const years  = 5;
+  const annual = start / years;
+
+  const baseTax = calcFederalTax(agi, status);
+  const baseTop = getTopBracket(agi, status);
+  const baseEff = getEffectiveRate(agi, status);
+  const tradTaxable  = agi + annual;
+  const tradTotalTax = calcFederalTax(tradTaxable, status);
+  const tradTop      = getTopBracket(tradTaxable, status);
+  const tradEff      = getEffectiveRate(tradTaxable, status);
+  const tradConvTax  = tradTotalTax - baseTax;
+  const breakdown    = buildBracketBreakdown(agi, annual, status);
+
+  let ira1=start, roth1=0, conv1=0, tax1=0;
+  const rows1=[];
+  for (let y=1;y<=years;y++) {
+    const s=ira1, gr=ira1*g; ira1+=gr;
+    const c=Math.min(annual,ira1), t=calcFederalTax(agi+c,status)-baseTax;
+    conv1+=c; tax1+=t; ira1-=c; roth1=roth1*(1+g)+c;
+    rows1.push({year:y,s,gr,c,t,e:ira1,r:roth1});
+  }
+  if(ira1>0){conv1+=ira1;tax1+=calcFederalTax(agi+ira1,status)-baseTax;roth1+=ira1;ira1=0;}
+
+  let td3=start, rp3=0, conv3=0, tax3=0;
+  const tgc=start*(Math.pow(1+g,years)-1), rows3=[];
+  for (let y=1;y<=years;y++) {
+    const c=Math.min(annual,td3), t=calcFederalTax(agi+c,status)-baseTax;
+    conv3+=c; tax3+=t; td3-=c; rp3+=c;
+    rows3.push({year:y,td:td3,rp:rp3,c,t,ag:start*(Math.pow(1+g,y)-1)});
+  }
+  const fr3=rp3+tgc, save=tax1-tax3, eff=annual>0?tradConvTax/annual:0;
+
+  const statusLabel={single:'Single',mfj:'Married Filing Jointly',mfs:'Married Filing Separately',hoh:'Head of Household'}[status];
+  document.getElementById('reportTitle').textContent = name+' — Roth Conversion Tax Analysis';
+  document.getElementById('reportMeta').textContent  = `Filing Status: ${statusLabel}  |  AGI: ${fmt(agi)}`;
+  document.getElementById('reportDate').textContent  = 'Date: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'numeric',day:'numeric'});
+
+  document.getElementById('ta-trad-conversion').textContent  = fmt(annual);
+  document.getElementById('ta-strat-conversion').textContent = fmt(annual);
+  document.getElementById('ta-base-taxable').textContent     = fmt(agi);
+  document.getElementById('ta-trad-taxable').textContent     = fmt(tradTaxable);
+  document.getElementById('ta-strat-taxable').textContent    = fmt(tradTaxable);
+  document.getElementById('ta-base-topbracket').textContent  = fmtBracket(baseTop);
+  document.getElementById('ta-trad-topbracket').textContent  = fmtBracket(tradTop);
+  document.getElementById('ta-strat-topbracket').textContent = fmtBracket(tradTop);
+  document.getElementById('ta-base-eff').textContent         = pct(baseEff);
+  document.getElementById('ta-trad-eff').textContent         = pct(tradEff);
+  document.getElementById('ta-strat-eff').textContent        = pct(tradEff);
+  document.getElementById('ta-base-totaltax').textContent    = fmt(baseTax);
+  document.getElementById('ta-trad-totaltax').textContent    = fmt(tradTotalTax);
+  document.getElementById('ta-strat-totaltax').textContent   = fmt(tradTotalTax);
+  document.getElementById('ta-trad-convtax').textContent     = fmt(tradConvTax);
+  document.getElementById('ta-strat-convtax').textContent    = fmt(tradConvTax);
+  document.getElementById('fiveyr-trad-tax').textContent     = fmt(tax1);
+  document.getElementById('fiveyr-strat-tax').textContent    = fmt(tax3);
+  document.getElementById('fiveyr-savings').textContent      = fmt(save);
+
+  document.getElementById('effectiveRateExplainer').textContent = tradTop > baseTop
+    ? `With an AGI of ${fmt(agi)}, adding a ${fmt(annual)} conversion pushes income into the ${fmtBracket(tradTop)} bracket. But only the dollars above ${fmt(BRACKETS_2026[status].find(b=>b.rate===tradTop).min)} get taxed at ${fmtBracket(tradTop)}. The effective rate on the full conversion is ${pct(eff)} — not ${fmtBracket(tradTop)}. That is the difference between the scary bracket and the real tax bill.`
+    : `With an AGI of ${fmt(agi)}, a ${fmt(annual)} conversion stays within the ${fmtBracket(tradTop)} bracket. The effective rate on the conversion is ${pct(eff)}.`;
+
+  document.getElementById('bracketBreakdownTrad').style.display='block';
+  document.getElementById('bracketRowsTrad').innerHTML = breakdown.map(r=>
+    `<div class="bracket-row"><span class="br-rate">${fmtBracket(r.rate)}</span><span class="br-range">${fmt(r.min)} – ${r.max===Infinity?'and above':fmt(r.max)}</span><span class="br-dollars">${fmt(r.dollars)} taxed here</span><span class="br-tax">${fmt(r.tax)}</span></div>`
+  ).join('');
+
+  document.getElementById('trad-tbody').innerHTML=rows1.map(r=>
+    `<tr><td>Year ${r.year}</td><td class="neutral-col">${fmt(r.s)}</td><td class="trad-col">${fmt(r.gr)}</td><td class="trad-col">${fmt(r.c)}</td><td class="trad-col">${fmt(r.t)}</td><td class="neutral-col">${fmt(r.e)}</td><td class="strat-col">${fmt(r.r)}</td></tr>`
+  ).join('');
+
+  document.getElementById('strat-tbody').innerHTML=rows3.map(r=>{
+    const last=r.year===years;
+    return `<tr><td>Year ${r.year}</td><td class="neutral-col">${fmt(r.td)}</td><td class="strat-col">${fmt(r.rp)}</td><td class="neutral-col">${fmt(r.c)}</td><td class="strat-col">${fmt(r.t)}</td><td class="${last?'strat-col':'neutral-col'}">${fmt(r.ag)}${last?' ← CREDITS NOW':' (pending)'}</td></tr>`;
+  }).join('');
+
+  document.getElementById('s1-converted').textContent  = fmt(conv1);
+  document.getElementById('s1-extra').textContent      = fmt(conv1-start);
+  document.getElementById('s1-taxes').textContent      = fmt(tax1);
+  document.getElementById('s1-final-roth').textContent = fmt(roth1);
+  document.getElementById('s1-total').textContent      = fmt(tax1);
+  document.getElementById('s3-converted').textContent  = fmt(conv3);
+  document.getElementById('s3-taxfree').textContent    = fmt(tgc);
+  document.getElementById('s3-taxes').textContent      = fmt(tax3);
+  document.getElementById('s3-final-roth').textContent = fmt(fr3);
+  document.getElementById('s3-total').textContent      = fmt(tax3);
+  document.getElementById('save-taxes').textContent    = fmt(save);
+  document.getElementById('save-growth').textContent   = fmt(tgc);
+  document.getElementById('save-effrate').textContent  = pct(eff);
+  document.getElementById('calloutText').textContent   =
+    `For ${name}: converting ${fmt(annual)}/year over 5 years, on top of ${fmt(agi)} AGI, carries an effective rate of ${pct(eff)} on the conversion portion — not the marginal ${fmtBracket(tradTop)} rate. The Strategic approach saves ${fmt(save)} in taxes and captures ${fmt(tgc)} in tax-free growth.`;
+
+  document.getElementById('results').classList.add('visible');
+  setTimeout(()=>document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+</script>
+
+</body>
+</html>
